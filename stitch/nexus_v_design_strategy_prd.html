@@ -1,0 +1,66 @@
+# Nexus-V Design Strategy & PRD (Phase 1)
+
+## 1. Global Design System & Theming
+**Vibe/Aesthetic:** Cyber-physical, high-trust, premium. "Tesla meets Fintech."
+
+### Visual Identity
+*   **Color Palette (Dark Mode Default):**
+    *   **Background:** Deep Midnight Blue (#0A0E14), Slate Gray (#1C252E)
+    *   **Primary/Success:** Neon Green (#39FF14) - For live status, approvals, and "go" signals.
+    *   **Secondary/Tech:** Cyan (#00F5FF) - For cloud elements, connectivity, and data.
+    *   **Alert:** High-Intensity Red (#FF3B30) - For hardware failures or urgent attention.
+    *   **Surface:** Glassmorphic overlays with subtle white borders (10-15% opacity).
+*   **Typography:**
+    *   **Primary Font:** Inter or SF Pro (Geometric Sans-Serif).
+    *   **Header/Data Weights:** Bold (700) and Extra Bold (800) for ETA and Pricing.
+    *   **Body Weights:** Regular (400) and Light (300) for secondary details.
+*   **UI Elements:**
+    *   **Corner Radius:** 24px (Highly rounded) for a modern, friendly feel.
+    *   **Effects:** Soft glowing drop-shadows (0 0 15px neon green) for active/live elements.
+
+---
+
+## 2. Screen A: Driver App (Mobile Control Tower)
+A scrollable vertical dashboard designed for "at-a-glance" management.
+
+### Component Hierarchy:
+1.  **Header:** User profile, notification bell, and "Live Connection" status indicator (Pulse animation).
+2.  **Widget 1: The Live Queue (Zero-Wait Wash)**
+    *   *Visual:* Large centered circular progress ring with a glowing stroke.
+    *   *Content:* "NEXT IN 10 MINS" (Bold), "Slot 04", "Technician: Liam S.", Status: "Arriving".
+3.  **Widget 2: The Trust Layer (Verifiable Repairs)**
+    *   *Visual:* High-priority glass card with a red/cyan gradient border.
+    *   *Content:* Thumbnail of damaged part, "Brake Pad Wear - 90%", "Estimated Cost: $512.00".
+    *   *Interactions:* Primary Glowing Button ("Approve Cost"), Ghost Button ("Decline").
+4.  **Widget 3: Guaranteed EV Charging**
+    *   *Visual:* Grid representation of 8 slots (Slot 07 highlighted).
+    *   *Content:* "Slot 07 Reserved", Countdown: "29:59 remaining".
+    *   *Interactions:* Wide button "Navigate to Slot 07".
+
+---
+
+## 3. Screen B: Partner Dashboard (Desktop/Web)
+A data-heavy management interface for operators.
+
+### Component Hierarchy:
+1.  **Sidebar (Fixed):**
+    *   Logo (Nexus-V), Dashboard, Live Queues, Repair Approvals, EV Grid Status, Settings.
+2.  **Main Content Area:**
+    *   **Top Row (Key Metrics):**
+        *   Card 1: Daily Revenue (Sparkline chart, +25% indicator).
+        *   Card 2: Active Wait Time (Large digital clock style).
+        *   Card 3: Bay Occupancy (Miniature map view).
+    *   **Middle Row (Active Queue Management):**
+        *   Kanban Board: Columns for "Waiting", "In-Progress", "Complete". 
+        *   Draggable cards with car make/model and customer name.
+    *   **Bottom Section (The Trust Engine):**
+        *   Upload Zone: Drag-and-drop area for photos.
+        *   Input Fields: Part Name, Repair Description, Quote Amount.
+        *   Action: "Send to Customer" button with a "Verification Pending" status.
+
+---
+
+**Next Steps:**
+Once you approve this structure, I will proceed to Phase 2: Generating the high-fidelity designs and the corresponding code.
+
+**Does this layout feel right, or should we refine the structure before coding?**

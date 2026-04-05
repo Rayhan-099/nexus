@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#00e5ee",
+                    "on-primary": "#0d6100",
+                    "on-primary-container": "#0b5800",
+                    "on-secondary-container": "#dffdff",
+                    "outline-variant": "#44484f",
+                    "secondary-fixed": "#00f4fe",
+                    "error-dim": "#d53d18",
+                    "on-surface": "#f1f3fc",
+                    "tertiary-container": "#f9362c",
+                    "surface-dim": "#0a0e14",
+                    "surface-bright": "#262c36",
+                    "on-error-container": "#ffd2c8",
+                    "primary-container": "#2ff801",
+                    "on-background": "#f1f3fc",
+                    "tertiary": "#ff7162",
+                    "surface-container-high": "#1b2028",
+                    "background": "#0a0e14",
+                    "on-tertiary-fixed": "#3a0001",
+                    "surface-container": "#151a21",
+                    "surface-container-low": "#0f141a",
+                    "primary-fixed-dim": "#2be800",
+                    "on-secondary-fixed-variant": "#006266",
+                    "surface": "#0a0e14",
+                    "surface-tint": "#8eff71",
+                    "surface-variant": "#20262f",
+                    "on-secondary-fixed": "#004346",
+                    "primary-dim": "#2be800",
+                    "surface-container-lowest": "#000000",
+                    "inverse-on-surface": "#51555d",
+                    "tertiary-dim": "#e2241f",
+                    "primary": "#8eff71",
+                    "on-secondary": "#00575b",
+                    "tertiary-fixed": "#ff9385",
+                    "surface-container-highest": "#20262f",
+                    "inverse-primary": "#106f00",
+                    "on-tertiary-fixed-variant": "#7a0004",
+                    "on-error": "#450900",
+                    "error-container": "#b92902",
+                    "on-primary-fixed": "#064200",
+                    "on-primary-fixed-variant": "#0d6200",
+                    "error": "#ff7351",
+                    "inverse-surface": "#f8f9ff",
+                    "on-tertiary": "#4a0001",
+                    "outline": "#72757d",
+                    "secondary-container": "#00696e",
+                    "secondary": "#00f4fe",
+                    "on-surface-variant": "#a8abb3",
+                    "on-tertiary-container": "#000000",
+                    "secondary-dim": "#00e5ee",
+                    "primary-fixed": "#2ff801",
+                    "tertiary-fixed-dim": "#ff7c6c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0a0e14; color: #f1f3fc; font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel {
+            background: rgba(32, 38, 47, 0.15);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(114, 117, 125, 0.1);
+        }
+        .text-glow-primary { text-shadow: 0 0 10px rgba(142, 255, 113, 0.5); }
+        .text-glow-secondary { text-shadow: 0 0 10px rgba(0, 244, 254, 0.5); }
+        .kinetic-gradient { background: linear-gradient(135deg, #8eff71 0%, #2ff801 100%); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+<!-- NavigationDrawer (Shared Component) -->
+<aside class="h-screen w-72 fixed left-0 top-0 bg-[#0F141A] bg-gradient-to-r from-slate-900 to-slate-950 flex flex-col py-8 z-50">
+<div class="text-cyan-400 font-black tracking-widest text-lg mb-8 px-6 font-['Space_Grotesk']">NEXUS-V PARTNER</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center text-cyan-400 bg-cyan-400/5 border-r-2 border-cyan-400 py-4 px-6 font-['Space_Grotesk'] text-sm font-medium duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center text-slate-400 py-4 px-6 font-['Space_Grotesk'] text-sm font-medium hover:bg-white/5 hover:text-white duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">queue</span> Live Queues
+            </a>
+<a class="flex items-center text-slate-400 py-4 px-6 font-['Space_Grotesk'] text-sm font-medium hover:bg-white/5 hover:text-white duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">verified_user</span> Repair Approvals
+            </a>
+<a class="flex items-center text-slate-400 py-4 px-6 font-['Space_Grotesk'] text-sm font-medium hover:bg-white/5 hover:text-white duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">ev_station</span> EV Grid Status
+            </a>
+<a class="flex items-center text-slate-400 py-4 px-6 font-['Space_Grotesk'] text-sm font-medium hover:bg-white/5 hover:text-white duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3">settings</span> Settings
+            </a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="p-4 bg-surface-container rounded-lg border border-outline-variant/10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div>
+<div class="text-xs font-bold text-on-surface">Alpha Station 01</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-widest">Active Partner</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 p-8 min-h-screen">
+<!-- TopAppBar (Contextual for Mobile/Compact but layout requires header space here) -->
+<header class="flex justify-between items-center mb-12">
+<div>
+<h1 class="text-4xl font-headline font-bold tracking-tight text-on-surface">Operational Overview</h1>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-label text-primary uppercase tracking-widest">Live System Feed</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-3 glass-panel rounded-full text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="px-6 py-3 kinetic-gradient rounded-full text-on-primary font-bold text-sm shadow-[0_0_20px_rgba(142,255,113,0.3)]">
+                    + NEW WORK ORDER
+                </div>
+</div>
+</header>
+<!-- Top Row Metrics: Bento Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+<!-- Daily Revenue -->
+<div class="surface-container-high p-8 rounded-lg relative overflow-hidden group">
+<div class="relative z-10">
+<div class="text-on-surface-variant text-xs font-label uppercase tracking-widest mb-4">Daily Revenue</div>
+<div class="flex items-end gap-3 mb-6">
+<span class="text-4xl font-headline font-bold">$12,840.00</span>
+<span class="text-primary font-bold text-sm mb-1">+25%</span>
+</div>
+<div class="h-16 flex items-end gap-1">
+<div class="flex-1 bg-primary/20 h-4 rounded-t-sm group-hover:h-8 transition-all duration-500"></div>
+<div class="flex-1 bg-primary/20 h-6 rounded-t-sm group-hover:h-12 transition-all duration-500"></div>
+<div class="flex-1 bg-primary/40 h-8 rounded-t-sm group-hover:h-10 transition-all duration-500"></div>
+<div class="flex-1 bg-primary/60 h-10 rounded-t-sm group-hover:h-14 transition-all duration-500"></div>
+<div class="flex-1 bg-primary/30 h-7 rounded-t-sm group-hover:h-9 transition-all duration-500"></div>
+<div class="flex-1 bg-primary h-14 rounded-t-sm group-hover:h-16 transition-all duration-500"></div>
+</div>
+</div>
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-3xl"></div>
+</div>
+<!-- Active Wait Time -->
+<div class="surface-container-high p-8 rounded-lg border-b-2 border-secondary/20">
+<div class="text-on-surface-variant text-xs font-label uppercase tracking-widest mb-4">Avg. Wait Time</div>
+<div class="flex flex-col items-center justify-center h-full -mt-4">
+<div class="text-6xl font-headline font-bold text-secondary tracking-widest text-glow-secondary">00:14:22</div>
+<div class="mt-4 flex items-center gap-2 text-on-surface-variant text-xs">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                        Optimized Flow Active
+                    </div>
+</div>
+</div>
+<!-- Bay Occupancy -->
+<div class="surface-container-high p-8 rounded-lg relative overflow-hidden">
+<div class="flex justify-between items-start mb-6">
+<div class="text-on-surface-variant text-xs font-label uppercase tracking-widest">Bay Occupancy</div>
+<div class="text-primary font-bold text-xs uppercase">8 / 10 Active</div>
+</div>
+<div class="grid grid-cols-5 gap-2 h-24">
+<div class="bg-primary/80 rounded-sm"></div>
+<div class="bg-primary/80 rounded-sm"></div>
+<div class="bg-surface-variant rounded-sm border border-outline-variant/10"></div>
+<div class="bg-primary/80 rounded-sm"></div>
+<div class="bg-primary/80 rounded-sm"></div>
+<div class="bg-primary/80 rounded-sm"></div>
+<div class="bg-surface-variant rounded-sm border border-outline-variant/10"></div>
+<div class="bg-primary/80 rounded-sm"></div>
+<div class="bg-primary/80 rounded-sm"></div>
+<div class="bg-primary/80 rounded-sm"></div>
+</div>
+<div class="mt-4 text-[10px] text-on-surface-variant uppercase tracking-tighter flex justify-between">
+<span>Bay Segment A-E</span>
+<span>Ready for EV-09</span>
+</div>
+</div>
+</section>
+<!-- Middle Row: Active Queue Management Kanban -->
+<section class="mb-12">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-2xl font-headline font-bold">Active Queue Management</h2>
+<div class="flex gap-4 text-xs font-bold text-on-surface-variant">
+<span class="text-primary">ALL UNITS</span>
+<span>PRIORITY</span>
+<span>SCHEDULED</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Waiting Column -->
+<div class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-2">
+<h3 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Waiting (3)</h3>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="surface-container-low p-5 rounded-lg border-l-4 border-slate-500 hover:surface-container-high transition-all cursor-pointer">
+<div class="flex justify-between mb-3">
+<span class="text-[10px] font-bold bg-slate-800 px-2 py-1 rounded text-slate-300">#4401</span>
+<span class="text-[10px] text-on-surface-variant">12m ago</span>
+</div>
+<div class="font-bold text-on-surface mb-1">Tesla Model S Plaid</div>
+<div class="text-xs text-on-surface-variant mb-4">Client: Marcus Vane</div>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-bright border-2 border-surface-container flex items-center justify-center text-[10px]">TS</div>
+<div class="w-6 h-6 rounded-full bg-surface-bright border-2 border-surface-container flex items-center justify-center text-[10px]">EV</div>
+</div>
+</div>
+<div class="surface-container-low p-5 rounded-lg border-l-4 border-slate-500 hover:surface-container-high transition-all cursor-pointer">
+<div class="flex justify-between mb-3">
+<span class="text-[10px] font-bold bg-slate-800 px-2 py-1 rounded text-slate-300">#4405</span>
+<span class="text-[10px] text-on-surface-variant">45m ago</span>
+</div>
+<div class="font-bold text-on-surface mb-1">Rivian R1S</div>
+<div class="text-xs text-on-surface-variant mb-4">Client: Sarah Chen</div>
+</div>
+</div>
+<!-- In-Progress Column -->
+<div class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-2">
+<h3 class="text-sm font-bold uppercase tracking-widest text-secondary">In-Progress (2)</h3>
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+</div>
+<div class="surface-container-low p-5 rounded-lg border-l-4 border-secondary shadow-[0_4px_20px_rgba(0,229,238,0.05)] hover:surface-container-high transition-all cursor-pointer">
+<div class="flex justify-between mb-3">
+<span class="text-[10px] font-bold bg-secondary/10 px-2 py-1 rounded text-secondary">#4398</span>
+<span class="text-[10px] text-secondary font-bold">45%</span>
+</div>
+<div class="font-bold text-on-surface mb-1">Porsche Taycan Turbo S</div>
+<div class="text-xs text-on-surface-variant mb-4">Client: Elena Rodriguez</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[45%] shadow-[0_0_8px_rgba(0,244,254,0.5)]"></div>
+</div>
+</div>
+<div class="surface-container-low p-5 rounded-lg border-l-4 border-secondary hover:surface-container-high transition-all cursor-pointer">
+<div class="flex justify-between mb-3">
+<span class="text-[10px] font-bold bg-secondary/10 px-2 py-1 rounded text-secondary">#4392</span>
+<span class="text-[10px] text-secondary font-bold">88%</span>
+</div>
+<div class="font-bold text-on-surface mb-1">Lucid Air Sapphire</div>
+<div class="text-xs text-on-surface-variant mb-4">Client: Julian Black</div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[88%] shadow-[0_0_8px_rgba(0,244,254,0.5)]"></div>
+</div>
+</div>
+</div>
+<!-- Complete Column -->
+<div class="space-y-4">
+<div class="flex items-center justify-between px-2 mb-2">
+<h3 class="text-sm font-bold uppercase tracking-widest text-primary">Complete (1)</h3>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="surface-container-low p-5 rounded-lg border-l-4 border-primary hover:surface-container-high transition-all cursor-pointer">
+<div class="flex justify-between mb-3">
+<span class="text-[10px] font-bold bg-primary/10 px-2 py-1 rounded text-primary">#4385</span>
+<span class="text-[10px] text-primary font-bold">READY</span>
+</div>
+<div class="font-bold text-on-surface mb-1">Audi e-tron GT</div>
+<div class="text-xs text-on-surface-variant mb-4">Client: Thomas Wu</div>
+<button class="w-full py-2 bg-primary/5 text-primary text-[10px] font-bold rounded-lg border border-primary/20 hover:bg-primary/10 transition-colors uppercase tracking-widest">Release Vehicle</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: The Trust Engine -->
+<section class="mb-24">
+<div class="surface-container-high rounded-lg p-8 border border-outline-variant/10">
+<div class="flex flex-col md:flex-row gap-12">
+<div class="md:w-1/3">
+<h2 class="text-2xl font-headline font-bold mb-2">The Trust Engine</h2>
+<p class="text-on-surface-variant text-sm mb-8">Transparent verification system for client transparency and approval. Instant data sync to Nexus-V Mobile.</p>
+<div class="aspect-video rounded-lg bg-surface-variant border-2 border-dashed border-outline-variant/30 flex flex-col items-center justify-center gap-4 group cursor-pointer hover:border-primary/50 transition-colors">
+<div class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center text-on-surface-variant group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add_a_photo</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Upload Component Proof</span>
+</div>
+<div class="mt-6 flex items-center gap-3 p-4 bg-primary/5 rounded-lg border border-primary/10">
+<span class="material-symbols-outlined text-primary">verified</span>
+<div class="text-xs font-bold text-primary uppercase tracking-widest">Verification Pending</div>
+</div>
+</div>
+<div class="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-6">
+<div>
+<label class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2">Part Name</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-0 focus:border-b-2 focus:border-primary text-sm placeholder:text-outline/50 transition-all" placeholder="e.g. Front Axle Assembly" type="text"/>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2">Description</label>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-lg p-4 focus:ring-0 focus:border-b-2 focus:border-primary text-sm placeholder:text-outline/50 transition-all" placeholder="Detail the specific wear or failure points..." rows="4"></textarea>
+</div>
+</div>
+<div class="space-y-6 flex flex-col">
+<div>
+<label class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-2">Quote Amount</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-primary font-bold">$</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg p-4 pl-8 focus:ring-0 focus:border-b-2 focus:border-primary text-sm transition-all" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div class="mt-auto">
+<div class="bg-surface-variant/30 p-4 rounded-lg mb-4 text-xs">
+<div class="flex justify-between mb-2">
+<span class="text-on-surface-variant">Nexus-V Fee (5%)</span>
+<span class="text-on-surface">$0.00</span>
+</div>
+<div class="flex justify-between font-bold">
+<span class="text-on-surface-variant">Partner Net</span>
+<span class="text-primary">$0.00</span>
+</div>
+</div>
+<button class="w-full py-4 kinetic-gradient rounded-lg text-on-primary font-black uppercase tracking-widest shadow-[0_8px_30px_rgba(142,255,113,0.2)] hover:scale-[1.02] active:scale-95 transition-all">
+                                    Send to Customer
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Visual Accents (Cinematic Feel) -->
+<div class="fixed top-0 right-0 w-1/2 h-1/2 bg-primary/5 blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 left-0 w-1/3 h-1/3 bg-secondary/5 blur-[120px] pointer-events-none -z-10"></div>
+</body></html>

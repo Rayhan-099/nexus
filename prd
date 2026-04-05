@@ -1,0 +1,123 @@
+🚀 Product Requirements Document (PRD): Nexus-V
+1. Executive Summary & Vision
+Nexus-V is a unified, intelligent "Control Tower" for automotive mobility. It transitions the fragmented experience of car washes, mechanic repairs, and EV charging into a seamless, high-trust digital ecosystem.
+
+Unlike the hackathon MVP, this production-grade SaaS leverages heavy background automation, asynchronous job processing, and dual-AI reasoning (Claude + Gemini) to predict issues, manage hardware states, and guarantee financial transparency through visual cryptographic-style logging.
+
+2. System Architecture & Tech Stack Details
+2.1 Frontend (The User & Partner Interfaces)
+Framework: Next.js 15 (App Router). Strictly leveraging React Server Components (RSC) for initial data loads (SEO/Performance) and Server Actions for form mutations.
+
+Styling & UI: Tailwind CSS paired with shadcn/ui. Custom theme enforcing the "cyber-physical" aesthetic (Dark mode, neon green accents).
+
+State Management: React Context for global UI state; React Query (via Server Actions) for data caching and revalidation.
+
+2.2 Backend (The High-Performance API)
+Framework: FastAPI (Python). Chosen for its native asynchronous capabilities and automatic OpenAPI (Swagger) documentation.
+
+Validation: Pydantic models for strict request/response type checking.
+
+Structure: Domain-driven design. Routers are strictly separated (e.g., routers/queue.py, routers/trust_engine.py, routers/ev.py).
+
+2.3 Database & Authentication
+Primary Relational DB: Supabase (PostgreSQL).
+
+Implements Row-Level Security (RLS) to ensure drivers can only see their cars, and garages can only see their active queues.
+
+Authentication: Supabase Auth (OAuth + Magic Links).
+
+AI Vector Database: Pinecone. Stores dense vector embeddings of vehicle manuals, past service records, and mechanic notes for semantic search.
+
+2.4 Automation, AI, & Background Jobs
+Orchestration: Inngest. Replaces complex cron jobs and task queues (like Celery/Redis). Handles event-driven workflows with guaranteed retries.
+
+AI - Reasoning & Vision: Anthropic Claude. Used for the "Trust Engine" to visually analyze mechanic uploads and calculate fair-market repair costs.
+
+AI - Planning & RAG: Google Gemini. Handles long-context tasks, such as ingesting 500-page car manuals and generating the Pinecone embeddings.
+
+3. Core Domains & Deep-Dive Features
+Domain A: The Zero-Wait Live Queue (Car Wash & General Service)
+User Story: As a driver, I want to see the live queue of a car wash and join it remotely so I arrive exactly when my bay is ready.
+
+Technical Flow:
+
+User taps "Join Queue" (Next.js Server Action).
+
+FastAPI receives the request, updates the Supabase Queue table.
+
+FastAPI triggers an Inngest event: queue.joined.
+
+Inngest recalculates the ETAs for all subsequent cars in the background and pushes the updated ETAs to the Next.js frontend via Server-Sent Events (SSE) or polling.
+
+Domain B: The Trust Engine (Verifiable Repairs)
+User Story: As a driver, I want visual proof of a broken part and an AI verification of the cost before I authorize a repair.
+
+Technical Flow:
+
+Mechanic uploads a photo of worn brake pads via the Partner Dashboard.
+
+FastAPI receives the image and triggers Inngest event repair.analyze.
+
+Claude Vision Integration: Inngest sends the image to Claude with a strict prompt: "Analyze this car part. Identify the wear level. Estimate standard replacement cost based on industry averages."
+
+The AI response is saved to Supabase, and a push notification is sent to the driver for financial approval.
+
+Domain C: Intelligent EV Charging & Hardware Pinging
+User Story: As an EV owner, I want to guarantee a working charger will be available when I arrive.
+
+Technical Flow:
+
+FastAPI integrates with OCPP (Open Charge Point Protocol) to ping physical EV chargers every 60 seconds.
+
+If a charger returns a fault code, FastAPI updates Supabase status to OFFLINE.
+
+Users can lock a slot. Inngest triggers an event ev.reservation.hold that automatically expires the hold after 15 minutes if GPS data doesn't show the user arriving.
+
+Domain D: Semantic Maintenance Search (RAG)
+User Story: As a driver, I want to type "My car shakes when I brake at high speeds" and get an accurate diagnosis.
+
+Technical Flow:
+
+User submits the natural language query.
+
+FastAPI sends the text to Gemini to generate a vector embedding.
+
+Pinecone is queried with this embedding to find similar historical repair logs and manual excerpts.
+
+Gemini synthesizes the Pinecone results into a structured JSON response: {"likely_issue": "Warped Rotors", "severity": "High", "estimated_cost": "$300"}.
+
+4. Proposed Database Schema (Supabase)
+Users Table: id, role (driver, partner, admin), name, phone, stripe_customer_id.
+
+Vehicles Table: id, user_id, make, model, year, vin.
+
+Garages Table: id, owner_id, name, location_lat, location_lng, services_offered.
+
+Appointments/Queue Table: id, garage_id, vehicle_id, status (pending, active, completed), eta_timestamp.
+
+Repair_Approvals Table: id, appointment_id, mechanic_notes, image_url, claude_analysis_json, cost, user_approved (boolean).
+
+5. Development Directives & Standards
+Strict RSC Usage: In Next.js, components must be Server Components by default. Add "use client" only when absolute necessary (e.g., onClick handlers, hooks, or interactive maps).
+
+FastAPI Modular Routing: Do not put all endpoints in main.py. Use APIRouter to compartmentalize logic.
+
+Type Safety: Ensure TypeScript interfaces match the Python Pydantic models perfectly to prevent data mismatches across the stack.
+
+Error Handling: All Server Actions must return a standardized object: { success: boolean, data?: any, error?: string }. FastAPI must use proper HTTP Exception codes (400, 401, 404, 500).
+
+Atomic Commits: Do not write 1,000 lines of code before committing. Build one feature, test it, and push it.
+
+6. Mandatory GitHub Workflow Protocol
+As requested, to maintain a pristine version control history, execute these exact commands in your terminal whenever we reach a milestone or when you explicitly ask me to "save progress."
+
+Bash
+# 1. Stage all new, modified, and deleted files
+git add .
+
+# 2. Create a concise, conventional commit message detailing the work
+git commit -m "docs: finalize comprehensive production PRD with tech stack and schemas"
+
+# 3. Push the commits to the remote main branch
+git push origin main
+# Remote URL: https://github.com/rayhan-099/nexus
